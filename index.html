@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GameVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1> GameVault</h1>
+
+    <div class="filtros">
+        <select id="plataforma">
+            <option value="">Todas las plataformas</option>
+            <option value="PlayStation">PlayStation</option>
+            <option value="Xbox">Xbox</option>
+            <option value="PC">PC</option>
+            <option value="Nintendo">Nintendo</option>
+        </select>
+
+        <input type="number" id="minPrecio" placeholder="Precio mínimo">
+        <input type="number" id="maxPrecio" placeholder="Precio máximo">
+
+        <button onclick="aplicarFiltros()">Filtrar</button>
+    </div>
+
+    <div class="busqueda">
+        <input type="text" id="buscar" placeholder="Buscar juego...">
+        <button onclick="buscar()">Buscar</button>
+    </div>
+    <button id="volverBtn" onclick="volverInicio()" style="display:none;">
+    ⬅ Volver al catálogo
+</button>
+    <h2> Juegos</h2>
+    <div id="listaJuegos" class="grid"></div>
+
+    <h2>⭐ Destacados</h2>
+    <div id="destacados" class="grid"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
