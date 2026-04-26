@@ -4,11 +4,14 @@ let juegos = [
     { nombre: "Zelda BOTW", plataforma: "Nintendo", precio: 70, rating: 9.9, disponible: true },
     { nombre: "FIFA 24", plataforma: "PlayStation", precio: 55, rating: 8.2, disponible: false },
     { nombre: "Cyberpunk 2077", plataforma: "PC", precio: 40, rating: 8.9, disponible: true },
-    { nombre: "Elden Ring", plataforma: "PlayStation", precio: 65, rating: 9.7, disponible: true }
+    { nombre: "Elden Ring", plataforma: "PlayStation", precio: 65, rating: 9.7, disponible: true },
+
+    // Juego gratis (precio 0) para cumplir la regla especial
+    { nombre: "Rocket League", plataforma: "PC", precio: 0, rating: 9.0, disponible: true }
 ];
 
 
-// Mostrar juegos en pantalla
+// Mostrar juegos
 function mostrar(lista) {
     let contenedor = document.getElementById("listaJuegos");
     contenedor.innerHTML = "";
@@ -32,7 +35,8 @@ function mostrarDestacados(lista) {
     let contenedor = document.getElementById("destacados");
     contenedor.innerHTML = "";
 
-    let top = lista
+    // copiamos array para NO modificar original
+    let top = [...lista]
         .sort((a, b) => b.rating - a.rating)
         .slice(0, 3);
 
@@ -47,13 +51,22 @@ function mostrarDestacados(lista) {
 }
 
 
-// Filtros combinados
+// Filtros
 function aplicarFiltros() {
     let plataforma = document.getElementById("plataforma").value;
-    let min = document.getElementById("minPrecio").value;
-    let max = document.getElementById("maxPrecio").value;
+
+    // convertir explícitamente a Number
+    let minInput = document.getElementById("minPrecio").value;
+    let maxInput = document.getElementById("maxPrecio").value;
+
+    let min = minInput === "" ? "" : Number(minInput);
+    let max = maxInput === "" ? "" : Number(maxInput);
 
     let resultado = juegos.filter(juego => {
+
+        // regla especial: si vale 0 entra siempre
+        if (juego.precio === 0) return true;
+
         return (
             (plataforma === "" || juego.plataforma === plataforma) &&
             (min === "" || juego.precio >= min) &&
@@ -64,42 +77,43 @@ function aplicarFiltros() {
     mostrar(resultado);
     mostrarDestacados(resultado);
 
-    // ⚠️ alerta con some
+    // some()
     if (resultado.some(j => !j.disponible)) {
         console.log("⚠️ Hay juegos agotados en este filtro");
     }
 }
 
 
-// Buscar con find
+// Buscar
 function buscar() {
-    let nombre = document.getElementById("buscar").value;
+    let nombre = document.getElementById("buscar").value.trim().toLowerCase();
 
-    let juego = juegos.find(j => j.nombre === nombre);
+    let juego = juegos.find(
+        j => j.nombre.toLowerCase() === nombre
+    );
 
     if (juego) {
         mostrar([juego]);
         mostrarDestacados([juego]);
-
-        // Mostrar botón volver
         document.getElementById("volverBtn").style.display = "inline-block";
-
     } else {
         alert("Juego no encontrado");
     }
 }
 
-// Return
+
+// Volver
 function volverInicio() {
     mostrar(juegos);
     mostrarDestacados(juegos);
 
-    // Ocultar botón
     document.getElementById("volverBtn").style.display = "none";
-
-    // Limpiar buscador
     document.getElementById("buscar").value = "";
+    document.getElementById("plataforma").value = "";
+    document.getElementById("minPrecio").value = "";
+    document.getElementById("maxPrecio").value = "";
 }
+
 
 // Inicial
 mostrar(juegos);
